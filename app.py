@@ -5,11 +5,15 @@ import os
 
 app = Flask(__name__)
 
-app.config['SECRET_KEY'] = os.environ.get('SECRET_KEY', 'local-development-key')
+app.config['SECRET_KEY'] = os.environ.get('SECRET_KEY')
 
+if not app.config['SECRET_KEY']:
+    raise RuntimeError("SECRET_KEY environment variable is required")
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///microlend.db'
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
-
+app.config['SESSION_COOKIE_HTTPONLY'] = True
+app.config['SESSION_COOKIE_SAMESITE'] = 'Lax'
+app.config['SESSION_COOKIE_SECURE'] = False
 db.init_app(app)
 
 @app.route('/')
@@ -19,29 +23,50 @@ def home():
 
     return render_template('index.html')
 
-
-@app.route('/login', methods=['POST'])
+@app.route('/login', methods=['GET', 'POST'])
 def login():
+    if request.method == 'GET':
+        return redirect(url_for('home'))
+
     from models import User
 
     username = request.form.get('username', '').strip()
     password = request.form.get('password', '')
 
+    if not username or not password:
+        return render_template(
+            'index.html',
+            error='Username and password are required'
+        )
+
+    if len(username) > 50 or len(password) > 128:
+        return render_template(
+            'index.html',
+            error='Input exceeds allowed length'
+        )
+
     user = User.query.filter_by(username=username).first()
 
     if user and user.check_password(password):
+        session.clear()
         session['user_id'] = user.id
         return redirect(url_for('dashboard'))
-
-    return render_template('index.html', error='Invalid username or password')
-
+    return render_template(
+        'index.html',
+        error='Invalid username or password'
+    )
 
 @app.route('/dashboard')
 def dashboard():
     if 'user_id' not in session:
         return redirect(url_for('home'))
 
-    from models import Borrower, Loan
+    from models import User, Borrower, Loan
+
+    current_user = db.session.get(User, session['user_id'])
+
+    if not current_user or current_user.role != 'admin':
+        return 'Forbidden: Admin access required', 403
 
     borrowers = Borrower.query.all()
     loans = Loan.query.all()
@@ -51,7 +76,6 @@ def dashboard():
         borrowers=borrowers,
         loans=loans
     )
-
 
 @app.route('/logout')
 def logout():

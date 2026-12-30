@@ -1,0 +1,90 @@
+# MicroLend Security Findings
+
+## AC-01: Missing Role-Based Access Control
+
+**Category:** Broken Access Control
+
+**Affected Component:** Dashboard
+
+**Status:** Fixed
+
+**Observation:**
+The dashboard previously allowed every authenticated user to view borrower and loan records. A server-side role check was missing.
+
+**Potential Impact:**
+Authenticated users without administrator privileges could access borrower and loan records.
+
+**Recommended Fix:**
+Enforce server-side role-based authorization before displaying borrower and loan records. Borrower-level authorization should be assessed separately if borrower-specific access is introduced.
+
+**Retest:**
+- Admin account: Login successful; dashboard accessible.
+- Normal user account: Login successful; admin dashboard denied.
+- HTTP response: 403 Forbidden.
+- Result: PASS.
+
+## IV-01: Missing Login Input Validation
+
+**Category:** Input Validation
+
+**Affected Component:** Login
+
+**Status:** Fixed
+
+**Observation:**
+Login form previously lacked server-side checks for empty fields and excessive input length.
+
+**Remediation:**
+Added server-side validation for required fields, maximum username length of 50 characters, and maximum password length of 128 characters.
+
+**Retest:**
+- Empty credentials: PASS
+- Invalid credentials: PASS
+- Username exceeding 50 characters: PASS
+- Password exceeding 128 characters: PASS
+- Result: PASS.
+
+## INJ-01: SQL Injection Protection Review
+
+**Category:** Injection
+
+**Affected Component:** Login
+
+**Status:** No vulnerability observed
+
+**Observation:**
+The login query uses SQLAlchemy ORM filtering rather than direct SQL string concatenation.
+
+**Retest:**
+- SQL-like input submitted in username field.
+- Login bypass: Not successful.
+- Response: Invalid username or password.
+- Result: PASS.
+
+**Recommendation:**
+Continue using parameterized ORM queries and avoid constructing SQL queries through string concatenation.
+
+## SM-01: Session Cookie Security Configuration
+
+**Category:** Session Management
+
+**Affected Component:** Flask Session
+
+**Status:** Fixed
+
+**Observation:**
+The application previously used a predictable fallback SECRET_KEY when the environment variable was missing.
+
+**Remediation:**
+- Removed the predictable fallback secret.
+- Application now requires SECRET_KEY.
+- Enabled HttpOnly cookie attribute.
+- Configured SameSite=Lax.
+- Secure cookie flag remains disabled for local HTTP testing only.
+
+**Retest:**
+- SECRET_KEY requirement: PASS
+- HttpOnly: PASS
+- SameSite=Lax: PASS
+- Old session invalidated after secret rotation: PASS
+- Missing SECRET_KEY test: PASS (application startup blocked).

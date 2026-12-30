@@ -91,6 +91,56 @@ def dashboard():
     )
 
 
+
+@app.route('/api/borrowers')
+def api_borrowers():
+    from models import User, Borrower
+
+    if 'user_id' not in session:
+        return {'error': 'Authentication required'}, 401
+
+    current_user = db.session.get(User, session['user_id'])
+    if not current_user or current_user.role != 'admin':
+        return {'error': 'Admin access required'}, 403
+
+    borrowers = Borrower.query.all()
+    return {
+        'borrowers': [
+            {
+                'id': b.id,
+                'full_name': b.full_name,
+                'identity_number': b.identity_number,
+                'loan_count': len(b.loans)
+            }
+            for b in borrowers
+        ]
+    }
+
+
+@app.route('/api/loans')
+def api_loans():
+    from models import User, Loan
+
+    if 'user_id' not in session:
+        return {'error': 'Authentication required'}, 401
+
+    current_user = db.session.get(User, session['user_id'])
+    if not current_user or current_user.role != 'admin':
+        return {'error': 'Admin access required'}, 403
+
+    loans = Loan.query.all()
+    return {
+        'loans': [
+            {
+                'id': loan.id,
+                'borrower_id': loan.borrower_id,
+                'loan_amount': loan.loan_amount,
+                'repayment_status': loan.repayment_status
+            }
+            for loan in loans
+        ]
+    }
+
 @app.route('/logout')
 def logout():
     logger.info("User logged out: user_id=%s", session.get('user_id'))

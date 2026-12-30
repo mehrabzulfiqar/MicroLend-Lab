@@ -115,3 +115,30 @@ Security event logging was added to record important authentication and access-c
 - HTTP 403 response recorded: PASS
 
 **Note:** Logging was verified in the local staging environment. Production monitoring has not been assessed.
+
+## API-01: API Authentication and Access Control
+
+**Category:** API Security
+
+**Affected Components:** `/api/borrowers`, `/api/loans`
+
+**Status:** Implemented and Retested
+
+**Observation:**
+The application provides borrower and loan API endpoints protected by administrator authentication and role-based access control.
+
+**Security Controls:**
+- Unauthenticated requests are rejected.
+- Normal users cannot access administrator API data.
+- Only authenticated administrators can retrieve API records.
+
+**Retest Results:**
+- Unauthenticated borrower request: HTTP 401 — PASS
+- Normal user borrower request: HTTP 403 — PASS
+- Admin borrower request: HTTP 200 — PASS
+- Admin loan request: HTTP 200 — PASS
+- Artificial borrower records returned: 5 — PASS
+- Artificial loan records returned: 5 — PASS
+
+**Recommendation:**
+Continue enforcing authentication and role-based authorisation on all API endpoints.

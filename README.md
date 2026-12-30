@@ -57,3 +57,18 @@ This project is an educational security testing lab. It is not a real financial 
 
 ## Backup and Rollback
 See [RESET.md](RESET.md) for local database snapshot and restoration instructions.
+
+## API Endpoints
+
+The local staging application provides:
+
+- `GET /health` – Application health status.
+- `GET /api/borrowers` – Borrower records (admin authentication required).
+- `GET /api/loans` – Loan records (admin authentication required).
+
+### API Access Control
+- Unauthenticated requests receive HTTP 401.
+- Non-admin users receive HTTP 403.
+- Authenticated administrators receive HTTP 200.
+
+Both API endpoints were tested using five artificially generated borrower and loan records.

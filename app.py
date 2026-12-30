@@ -2,9 +2,17 @@ from flask import Flask, render_template, request, redirect, url_for, session
 from extensions import db
 from werkzeug.security import check_password_hash
 import os
-
+import logging
 app = Flask(__name__)
+os.makedirs('logs', exist_ok=True)
 
+logging.basicConfig(
+    filename='logs/microlend.log',
+    level=logging.INFO,
+    format='%(asctime)s - %(levelname)s - %(message)s'
+)
+
+logger = logging.getLogger(__name__)
 app.config['SECRET_KEY'] = os.environ.get('SECRET_KEY')
 
 if not app.config['SECRET_KEY']:
@@ -50,11 +58,15 @@ def login():
     if user and user.check_password(password):
         session.clear()
         session['user_id'] = user.id
+        logger.info("Successful login: user_id=%s", user.id)
         return redirect(url_for('dashboard'))
+
+    logger.warning("Failed login attempt")
     return render_template(
         'index.html',
         error='Invalid username or password'
     )
+
 
 @app.route('/dashboard')
 def dashboard():
@@ -66,6 +78,7 @@ def dashboard():
     current_user = db.session.get(User, session['user_id'])
 
     if not current_user or current_user.role != 'admin':
+        logger.warning("Unauthorized dashboard access attempt")
         return 'Forbidden: Admin access required', 403
 
     borrowers = Borrower.query.all()
@@ -77,8 +90,10 @@ def dashboard():
         loans=loans
     )
 
+
 @app.route('/logout')
 def logout():
+    logger.info("User logged out: user_id=%s", session.get('user_id'))
     session.clear()
     return redirect(url_for('home'))
 

@@ -88,3 +88,30 @@ The application previously used a predictable fallback SECRET_KEY when the envir
 - SameSite=Lax: PASS
 - Old session invalidated after secret rotation: PASS
 - Missing SECRET_KEY test: PASS (application startup blocked).
+
+## LOG-01: Security Event Logging
+
+**Category:** Security Logging and Monitoring
+
+**Affected Component:** Login, Logout and Admin Dashboard
+
+**Status:** Implemented and Retested
+
+**Observation:**
+Security event logging was added to record important authentication and access-control events.
+
+**Remediation:**
+- Added application logging to `logs/microlend.log`.
+- Successful login events are recorded.
+- Failed login attempts are recorded without passwords or usernames.
+- Logout events are recorded.
+- Unauthorized admin dashboard access attempts are recorded.
+
+**Retest:**
+- Admin login event recorded: PASS
+- Logout event recorded: PASS
+- Normal user login event recorded: PASS
+- Unauthorized dashboard access warning recorded: PASS
+- HTTP 403 response recorded: PASS
+
+**Note:** Logging was verified in the local staging environment. Production monitoring has not been assessed.

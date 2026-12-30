@@ -5,3 +5,7 @@ __pycache__/
 instance/
 *.db
 app.py.backup
+app.py.before_logging
+logs/*.log
+app.py.before_logging
+logs/*.log

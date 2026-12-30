@@ -17,7 +17,7 @@ with app.app_context():
 
     if not admin:
         admin = User(username="testadmin")
-        admin.set_password("LabTest@2026")
+        admin.set_password(os.environ["LAB_ADMIN_PASSWORD"])
         db.session.add(admin)
         db.session.commit()
         print("Test account created successfully!")

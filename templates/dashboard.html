@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MicroLend Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <header>
+        <h1>MicroLend Dashboard</h1>
+        <a href="{{ url_for('logout') }}">Logout</a>
+    </header>
+
+    <h2>Borrower Records</h2>
+
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Full Name</th>
+            <th>Identity Number</th>
+            <th>Bank Reference</th>
+        </tr>
+
+        {% for borrower in borrowers %}
+        <tr>
+            <td>{{ borrower.id }}</td>
+            <td>{{ borrower.full_name }}</td>
+            <td>{{ borrower.identity_number }}</td>
+            <td>{{ borrower.bank_reference }}</td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+    <h2>Loan Records</h2>
+
+    <table>
+        <tr>
+            <th>Loan ID</th>
+            <th>Borrower ID</th>
+            <th>Loan Amount</th>
+            <th>Repayment Status</th>
+        </tr>
+
+        {% for loan in loans %}
+        <tr>
+            <td>{{ loan.id }}</td>
+            <td>{{ loan.borrower_id }}</td>
+            <td>PKR {{ loan.loan_amount }}</td>
+            <td>{{ loan.repayment_status }}</td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+    <footer>
+        MicroLend - Local Staging Environment
+    </footer>
+
+</div>
+
+</body>
+</html>

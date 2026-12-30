@@ -1,5 +1,6 @@
 import sys
 import os
+import getpass
 
 sys.path.insert(
     0,
@@ -16,10 +17,17 @@ with app.app_context():
     admin = User.query.filter_by(username="testadmin").first()
 
     if not admin:
-        admin = User(username="testadmin")
-        admin.set_password(os.environ["LAB_ADMIN_PASSWORD"])
+        password = getpass.getpass("Create test admin password: ")
+        confirm = getpass.getpass("Confirm admin password: ")
+
+        if not password or password != confirm:
+            raise SystemExit("Passwords do not match or are empty.")
+
+        admin = User(username="testadmin", role="admin")
+        admin.set_password(password)
         db.session.add(admin)
-        db.session.commit()
-        print("Test account created successfully!")
     else:
-        print("Test account already exists!")
+        admin.role = "admin"
+
+    db.session.commit()
+    print("Admin account setup completed.")

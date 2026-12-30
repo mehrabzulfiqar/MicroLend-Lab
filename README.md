@@ -44,7 +44,7 @@ The screenshots directory contains evidence of application functionality and sec
 
 5. Start the application:
 
-   python app.py
+   ./run.sh
 
 6. Open http://127.0.0.1:5000 in your browser.
 
@@ -53,3 +53,7 @@ Testing was conducted in a local staging environment. Production deployment secu
 
 ## Disclaimer
 This project is an educational security testing lab. It is not a real financial service.
+
+
+## Backup and Rollback
+See [RESET.md](RESET.md) for local database snapshot and restoration instructions.

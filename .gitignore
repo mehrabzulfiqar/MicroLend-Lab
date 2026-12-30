@@ -9,3 +9,4 @@ app.py.before_logging
 logs/*.log
 app.py.before_logging
 logs/*.log
+.lab_secret

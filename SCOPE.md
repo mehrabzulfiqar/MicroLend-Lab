@@ -2,8 +2,8 @@
 ## Scope and Authorisation Statement
 
 **Project:** MicroLend Security Assessment
-**Intern:** Mehrab Zulfiqar
-**Organisation:** Ezitech
+**Intern:** Project Intern
+**Organisation:** Educational Lab
 **Technology:** Cyber Security
 **Start Date:** 29 December 2026
 **End Date:** 22 January 2027
@@ -55,5 +55,5 @@ against the intern's own locally hosted staging lab.
 
 No external systems or individuals are authorised targets.
 
-**Prepared by:** Mehrab Zulfiqar
+**Prepared by:** Project Intern
 **Date:** 29 December 2026

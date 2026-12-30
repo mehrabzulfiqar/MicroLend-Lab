@@ -19,35 +19,25 @@ Target: http://127.0.0.1:5000
 
 See [SCOPE.md](SCOPE.md) for the authorised testing scope.
 
-## Security Findings
-- AC-01: Role-Based Access Control
-- IV-01: Login Input Validation
-- INJ-01: SQL Injection Protection Review
-- SM-01: Session Cookie Security
-- LOG-01: Security Event Logging
+## Security Testing Progress
 
-See [findings.md](findings.md) for observations, remediation and retest results.
-
+Security testing is planned as part of this project. Findings, severity assessments, remediation steps, and retest results will be documented in `findings.md` as testing progresses.
 ## Screenshots and Evidence
 The screenshots directory contains evidence of application functionality and security testing.
 
 ## Local Setup
-1. Clone this repository.
-2. Create and activate a Python virtual environment.
-3. Install dependencies:
+1. Clone this repository and enter the project directory.
+2. Run the lab with one command:
 
-   pip install -r requirements.txt
-
-4. Set a secure environment variable:
-
-   export SECRET_KEY="$(python -c 'import secrets; print(secrets.token_hex(32))')"
-
-5. Start the application:
-
+   ```bash
    ./run.sh
+   ```
 
-6. Open http://127.0.0.1:5000 in your browser.
+The startup script creates the virtual environment if needed, installs dependencies, configures a local secret key, prepares the sample data, and starts the application.
 
+Open the following address in your browser:
+
+`http://127.0.0.1:5000`
 ## Testing Limitations
 Testing was conducted in a local staging environment. Production deployment security and borrower-specific authorisation have not been assessed.
 

@@ -61,12 +61,15 @@ def login():
         logger.info("Successful login: user_id=%s", user.id)
         return redirect(url_for('dashboard'))
 
-    logger.warning("Failed login attempt")
+    logger.warning(
+        "Failed login attempt: username=%r source_ip=%s",
+        username,
+        request.remote_addr
+    )
     return render_template(
         'index.html',
         error='Invalid username or password'
     )
-
 
 @app.route('/dashboard')
 def dashboard():

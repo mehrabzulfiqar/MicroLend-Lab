@@ -21,7 +21,7 @@ authentication, authorisation and input-handling security.
 - Environment: Locally hosted staging lab
 - Components: Web portal, API and SQLite database
 - Data: Artificially generated sample data
-
+- Authorisation: microlend.test and its locally hosted staging lab are the only authorised targets for this assessment.
 ## 3. Authorised Activities
 
 - Authentication testing

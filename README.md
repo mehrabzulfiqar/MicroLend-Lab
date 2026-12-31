@@ -202,3 +202,16 @@ The local staging application provides:
 - Authenticated administrators receive HTTP 200.
 
 Both API endpoints were tested using five artificially generated borrower and loan records.
+
+### Task 2 — Raw Log Evidence
+
+The relevant application log entries are preserved in:
+
+`evidence/task2_attack_log_excerpt.txt`
+
+This excerpt contains four entries documenting:
+- Two failed login attempts.
+- One unauthenticated dashboard request.
+- One suspicious SQL-like search input.
+
+The excerpt uses synthetic test data and localhost source IP `127.0.0.1`. Passwords are not included. The HTTP 200 response for the search request is not evidence of successful SQL injection.

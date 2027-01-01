@@ -215,3 +215,24 @@ This excerpt contains four entries documenting:
 - One suspicious SQL-like search input.
 
 The excerpt uses synthetic test data and localhost source IP `127.0.0.1`. Passwords are not included. The HTTP 200 response for the search request is not evidence of successful SQL injection.
+
+### Task 2 Screenshot Index
+
+The following screenshots document the Task 2 testing and analysis:
+
+1. `screenshots/Task2_01_failed_login_logs.png.jpeg` — Failed login log evidence.
+2. `screenshots/Task2_02_failed_login_browser.png.jpeg` — Failed login browser response.
+3. `screenshots/Task2_03_dashboard_access_logs.png.jpeg` — Dashboard access log evidence.
+4. `screenshots/Task2_04_three_attack_patterns.png.jpeg` — Three identified log patterns.
+5. `screenshots/Task2_05_awk_analysis.png.jpeg` — AWK log analysis output.
+
+
+### Regenerating the Sanitized Log Excerpt
+
+Run this command from the project root:
+
+```bash
+awk '/2026-12-31/ && /Failed login|GET \/dashboard|search=/' logs/microlend.log > evidence/task2_attack_log_excerpt.txt
+```
+
+This regenerates the four relevant test events from the local application log.

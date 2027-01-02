@@ -1,0 +1,21 @@
+MicroLend Task 3
+Test: Login Input Validation
+Date: 02 January 2027
+
+Checks:
+1. Empty username/password are rejected.
+2. Username is limited to 50 characters.
+3. Password is limited to 128 characters.
+4. Username whitespace is stripped.
+5. Password is verified using its stored hash.
+6. Invalid credentials return a generic error.
+
+Assessment:
+Basic login input validation is implemented.
+
+Observation:
+Rate limiting was not observed during five controlled
+failed login attempts. Further assessment may be needed.
+
+Scope:
+Localhost staging lab only.

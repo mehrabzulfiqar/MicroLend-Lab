@@ -1,0 +1,32 @@
+MicroLend Task 3
+Test: Repeated Failed Login / Rate Limiting
+Date: 02 January 2027
+Target: http://127.0.0.1:5000
+
+Test Details:
+Total failed login attempts: 5
+Test username: rate_test_user
+Test password: Dummy incorrect password
+
+Results:
+Attempt 1: HTTP 200
+Attempt 2: HTTP 200
+Attempt 3: HTTP 200
+Attempt 4: HTTP 200
+Attempt 5: HTTP 200
+
+Observation:
+All five requests returned HTTP 200.
+No HTTP 429 response was observed.
+Rate limiting was not triggered during these five attempts.
+
+Conclusion:
+The application did not visibly restrict these five
+consecutive failed login attempts.
+
+Recommendation:
+Implement server-side login rate limiting and
+temporary throttling for repeated failures.
+
+Testing scope:
+Localhost staging lab only.

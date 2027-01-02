@@ -1,0 +1,32 @@
+MicroLend Task 3
+Test: Registration and Password Reset Availability
+Date: 02 January 2027
+
+Target:
+Localhost staging application
+
+Route inspection:
+GET / - Implemented
+POST /login - Implemented
+GET /logout - Implemented
+GET /dashboard - Implemented
+
+Features not implemented:
+Registration
+Forgot Password
+Password Reset
+Change Password
+
+Method:
+Inspected app.py route definitions using grep.
+
+Conclusion:
+Registration and password management routes
+are not currently implemented.
+
+Classification:
+Missing functionality.
+Not classified as a confirmed vulnerability.
+
+Testing scope:
+Localhost staging lab only.

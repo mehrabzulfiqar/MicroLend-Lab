@@ -1,0 +1,32 @@
+MicroLend Task 3
+Test: Logout Session Invalidation
+Date: 02 January 2027
+Target: http://127.0.0.1:5000
+
+Test Results:
+
+1. Admin Login
+Response: HTTP 302 FOUND
+Result: Successful login.
+
+2. Dashboard Access
+Response: HTTP 200 OK
+Result: Authenticated session accessed dashboard.
+
+3. Logout
+Request: GET /logout
+Response: HTTP 302 FOUND
+Result: Logout successful.
+
+4. Dashboard After Logout
+Request: GET /dashboard
+Response: HTTP 302 FOUND
+Location: /
+Result: Previous session could not access dashboard.
+
+Conclusion:
+The application cleared the session after logout.
+The previous session cookie did not provide dashboard access.
+
+Testing scope:
+Localhost staging lab only.

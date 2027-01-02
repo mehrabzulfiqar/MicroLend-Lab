@@ -64,6 +64,19 @@ routes were not found.
 Classification:
 Missing functionality, not a confirmed vulnerability.
 
+### Supervisor-Requested Check: Session Invalidation After Password Change
+
+**Result:** Not testable.
+
+The application does not implement a password-change route.
+Therefore, session invalidation after a password change
+could not be tested.
+
+**Status:** Not Applicable / Not Implemented.
+
+This is recorded as missing functionality, not as a
+confirmed vulnerability.
+
 ## 5. Existing Security Controls
 
 - Passwords are hashed using Werkzeug.

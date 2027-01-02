@@ -30,3 +30,18 @@ Not classified as a confirmed vulnerability.
 
 Testing scope:
 Localhost staging lab only.
+
+Additional Supervisor-Requested Check:
+Session invalidation after password change.
+
+Result:
+Not testable because the application does not
+implement a password-change route.
+
+Conclusion:
+No password-change session invalidation claim
+can be made. This check requires the feature
+to be implemented first.
+
+Status:
+Not Applicable / Not Implemented.
